@@ -5,6 +5,12 @@ description: "Search and analyze research papers, find related work, summarize k
 
 # Research Literature Review
 
+## Required published-method comparisons
+
+Read and enforce the [published baseline comparison requirement](../research-pipeline/references/published-baselines.md) for empirical research comparisons. This requirement qualifies all success, claim-confirmation and submission-readiness rules below.
+
+Identify the evidence-backed leading published methods for each claim-relevant family. Create or update the baseline registry with primary sources, ranking evidence, applicability, implementation links, search date and unresolved stronger comparators.
+
 Research topic: $ARGUMENTS
 
 ## Constants

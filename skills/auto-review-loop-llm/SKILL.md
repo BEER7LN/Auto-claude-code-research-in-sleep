@@ -7,6 +7,12 @@ allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit, Skill
 
 # Auto Review Loop (Generic LLM): Autonomous Research Improvement
 
+## Required published-method comparisons
+
+Read and enforce the [published baseline comparison requirement](../research-pipeline/references/published-baselines.md) for empirical research comparisons. This requirement qualifies all success, claim-confirmation and submission-readiness rules below.
+
+Audit the baseline registry and reproduction evidence in every review. Apply the positive-score stop condition only when baseline_comparison is pass. If budget or round limits end work first, record the missing comparisons as pending.
+
 > 🔒 **Do not wrap this skill in `/loop`, `/schedule`, or `CronCreate`.** Like
 > `/auto-review-loop`, it already loops internally (review → fix → re-review),
 > feeding each round's prior-round summary into the next review prompt (the
@@ -24,7 +30,7 @@ Autonomously iterate: review → implement fixes → re-review, until the extern
 ## Constants
 
 - MAX_ROUNDS = 4
-- POSITIVE_THRESHOLD: score >= 6/10 **AND** verdict ∈ {"ready", "almost"} — **both** must hold, matching the operative STOP check below. Verdict vocabulary is {"ready", "almost", "not ready"}. (Earlier wording used `or` and a stale verdict set; the `AND` form is authoritative.)
+- POSITIVE_THRESHOLD: score >= 6/10 **AND** verdict ∈ {"ready", "almost"} — **both** must hold, matching the operative STOP check below. Verdict vocabulary is {"ready", "almost", "not ready"}. (Earlier wording used `or` and a stale verdict set; the `AND` form is authoritative.) Empirical comparison completion additionally requires baseline_comparison equal to pass.
 - REVIEW_DOC: `review-stage/AUTO_REVIEW.md` (cumulative log) *(fall back to `./AUTO_REVIEW.md` for legacy projects)*
 
 ## LLM Configuration
@@ -189,7 +195,7 @@ curl -s "${LLM_BASE_URL}/chat/completions" \
 - **Verdict** ("ready" / "almost" / "not ready")
 - **Action items** (ranked list of fixes)
 
-**STOP**: If score >= 6 AND verdict ∈ {"ready", "almost"} (exact — "not ready" does NOT qualify)
+**STOP**: If score >= 6 AND verdict ∈ {"ready", "almost"} (exact — "not ready" does NOT qualify) Empirical completion also requires baseline_comparison equal to pass; otherwise continue within budget and report pending at the phase limit.
 
 #### Phase C: Implement Fixes
 

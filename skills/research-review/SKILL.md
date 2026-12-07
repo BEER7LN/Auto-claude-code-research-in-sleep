@@ -7,6 +7,12 @@ allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit, mcp__codex__codex, mcp__c
 
 # Research Review via External Reviewer Backend (ultra reasoning)
 
+## Required published-method comparisons
+
+Read and enforce the [published baseline comparison requirement](../research-pipeline/references/published-baselines.md) for empirical research comparisons. This requirement qualifies all success, claim-confirmation and submission-readiness rules below.
+
+Include the baseline registry, reproduction evidence and baseline_comparison status in the reviewer briefing. Audit whether every relevant family's strongest published method was actually and fairly compared. Missing required comparisons remain critical experimental gaps regardless of the reviewer score.
+
 > 🔒 **Do not wrap this skill in `/loop`, `/schedule`, or `CronCreate`.** It is
 > verdict-bearing — it produces a cross-model review verdict, multi-round with
 > reviewer thread continuity. An external timer re-fires the verdict on

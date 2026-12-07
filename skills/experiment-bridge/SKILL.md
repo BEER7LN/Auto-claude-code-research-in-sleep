@@ -7,6 +7,12 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, Skill, mcp__codex__codex,
 
 # Workflow 1.5: Experiment Bridge
 
+## Required published-method comparisons
+
+Read and enforce the [published baseline comparison requirement](../research-pipeline/references/published-baselines.md) for empirical research comparisons. This requirement qualifies all success, claim-confirmation and submission-readiness rules below.
+
+Implement and validate the registered published methods before large optimization sweeps. Use author artifacts first. Preserve and document essential mechanisms in reproductions or adaptations, and attach run evidence to the registry. Do not implement an invented surrogate under a paper's name.
+
 > **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
@@ -107,7 +113,7 @@ For each milestone (in order), write the experiment scripts:
    - Training scripts with proper argparse (all hyperparameters configurable)
    - Evaluation scripts computing the specified metrics
    - Data loading / preprocessing if needed
-   - Baseline implementations if not already present
+   - Registered published-method reproductions using author artifacts or validated faithful implementations
    - Fixed random seeds for reproducibility
    - Results saved to JSON/CSV for later analysis
    - Proper logging (wandb if configured in CLAUDE.md)

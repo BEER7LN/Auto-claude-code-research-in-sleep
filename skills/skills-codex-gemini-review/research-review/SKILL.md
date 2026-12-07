@@ -7,6 +7,12 @@ description: "Get a deep critical review of research from Gemini via gemini-revi
 
 # Research Review via `gemini-review` MCP (high-rigor review)
 
+## Required published-method comparisons
+
+Read and enforce the [published baseline comparison requirement](../research-pipeline/references/published-baselines.md) for empirical research comparisons. This requirement qualifies all success, claim-confirmation and submission-readiness rules below.
+
+Include the baseline registry, reproduction evidence and baseline_comparison status in the reviewer briefing. Audit whether every relevant family's strongest published method was actually and fairly compared. Missing required comparisons remain critical experimental gaps regardless of the reviewer score.
+
 > **Gemini overlay assurance:** `review_independence: cross-family` and `acceptance_status: accepted`.
 
 Get a multi-round critical review of research work from an external LLM with maximum reasoning depth.

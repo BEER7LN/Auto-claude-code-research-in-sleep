@@ -7,6 +7,12 @@ description: "Autonomously improve a generated paper via Gemini review through g
 
 # Auto Paper Improvement Loop: Review → Fix → Recompile
 
+## Required published-method comparisons
+
+Read and enforce the [published baseline comparison requirement](../research-pipeline/references/published-baselines.md) for empirical research comparisons. This requirement qualifies all success, claim-confirmation and submission-readiness rules below.
+
+Check the baseline registry, reproduction evidence and baseline_comparison before certifying the paper. Missing required public-method comparisons are experimental gaps that prose changes and compilation cannot fix. Preserve pending in the final assessment until actual evidence is supplied.
+
 > **Gemini overlay assurance:** `review_independence: cross-family` and `acceptance_status: accepted`.
 
 Autonomously improve the paper at: **$ARGUMENTS**

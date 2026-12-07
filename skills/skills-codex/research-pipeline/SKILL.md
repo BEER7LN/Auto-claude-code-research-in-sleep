@@ -5,6 +5,12 @@ description: "Full end-to-end research pipeline: from a broad research direction
 
 # Full Research Pipeline: Idea → Experiments → Submission
 
+## Required published-method comparisons
+
+Read and enforce the [published baseline comparison requirement](references/published-baselines.md) for empirical research comparisons. This requirement qualifies all success, claim-confirmation and submission-readiness rules below.
+
+Before full method optimization, identify and reproduce the strongest relevant published methods. Carry their registry, run evidence and baseline_comparison status through every stage. Final comparative completion and submission readiness require pass.
+
 > **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Codex default (fresh native reviewer)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this

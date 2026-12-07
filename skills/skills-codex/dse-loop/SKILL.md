@@ -5,6 +5,12 @@ description: "Autonomous design space exploration loop for computer architecture
 
 # DSE Loop: Autonomous Design Space Exploration
 
+## Required published-method comparisons
+
+Read and enforce the [published baseline comparison requirement](../research-pipeline/references/published-baselines.md) for empirical research comparisons. This requirement qualifies all success, claim-confirmation and submission-readiness rules below.
+
+When tuning supports a research comparison, obtain reproduced published-method results before a full optimization sweep. Track the best internal configuration and the required public comparators separately. Beating the default or an internal heuristic cannot complete the external comparison requirement.
+
 Autonomously explore a design space: run → analyze → pick next parameters → repeat, until the objective is met or timeout is reached. Designed for computer architecture and EDA problems.
 
 ## Context: $ARGUMENTS

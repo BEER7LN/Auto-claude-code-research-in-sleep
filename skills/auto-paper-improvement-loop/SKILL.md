@@ -7,6 +7,12 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, Skill, mcp__codex__codex,
 
 # Auto Paper Improvement Loop: Review → Fix → Recompile
 
+## Required published-method comparisons
+
+Read and enforce the [published baseline comparison requirement](../research-pipeline/references/published-baselines.md) for empirical research comparisons. This requirement qualifies all success, claim-confirmation and submission-readiness rules below.
+
+Check the baseline registry, reproduction evidence and baseline_comparison before certifying the paper. Missing required public-method comparisons are experimental gaps that prose changes and compilation cannot fix. Preserve pending in the final assessment until actual evidence is supplied.
+
 > **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this

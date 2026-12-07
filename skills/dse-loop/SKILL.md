@@ -7,6 +7,12 @@ allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit
 
 # DSE Loop: Autonomous Design Space Exploration
 
+## Required published-method comparisons
+
+Read and enforce the [published baseline comparison requirement](../research-pipeline/references/published-baselines.md) for empirical research comparisons. This requirement qualifies all success, claim-confirmation and submission-readiness rules below.
+
+When tuning supports a research comparison, obtain reproduced published-method results before a full optimization sweep. Track the best internal configuration and the required public comparators separately. Beating the default or an internal heuristic cannot complete the external comparison requirement.
+
 > 🔁 **Do not wrap this skill in `/loop` / `CronCreate`.** It already loops
 > internally until its objective is met or it times out. Unlike the
 > verdict-bearing review/audit skills, its stop gate is an **objective

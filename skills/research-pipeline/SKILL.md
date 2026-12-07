@@ -7,6 +7,12 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, WebSearch, WebFetch, Skil
 
 # Full Research Pipeline: Idea → Experiments → Submission
 
+## Required published-method comparisons
+
+Read and enforce the [published baseline comparison requirement](references/published-baselines.md) for empirical research comparisons. This requirement qualifies all success, claim-confirmation and submission-readiness rules below.
+
+Before full method optimization, identify and reproduce the strongest relevant published methods. Carry their registry, run evidence and baseline_comparison status through every stage. Final comparative completion and submission readiness require pass.
+
 > **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this

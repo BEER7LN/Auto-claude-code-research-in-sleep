@@ -5,6 +5,12 @@ description: "Get a deep critical review of research from a fresh Codex agent or
 
 # Research Review with a Selectable Reviewer
 
+## Required published-method comparisons
+
+Read and enforce the [published baseline comparison requirement](../research-pipeline/references/published-baselines.md) for empirical research comparisons. This requirement qualifies all success, claim-confirmation and submission-readiness rules below.
+
+Include the baseline registry, reproduction evidence and baseline_comparison status in the reviewer briefing. Audit whether every relevant family's strongest published method was actually and fairly compared. Missing required comparisons remain critical experimental gaps regardless of the reviewer score.
+
 > **Codex assurance:** the fresh base reviewer is same-family. Record
 > `review_independence: same-family` and `acceptance_status: provisional` in
 > traces and deliverables. A selected reviewer can record cross-family accepted

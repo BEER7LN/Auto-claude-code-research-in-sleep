@@ -6,6 +6,12 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, WebSearch, WebFetch
 
 # Experiment Plan: Claim-Driven, Paper-Oriented Validation
 
+## Required published-method comparisons
+
+Read and enforce the [published baseline comparison requirement](../research-pipeline/references/published-baselines.md) for empirical research comparisons. This requirement qualifies all success, claim-confirmation and submission-readiness rules below.
+
+Make the required published-method reproductions MUST-RUN milestones before full method optimization. Specify original-benchmark validation, a fair common protocol and raw-output evidence. Keep heuristics and ablations in a separate diagnostic role. Family caps cannot remove required leaders.
+
 Refine and concretize: **$ARGUMENTS**
 
 ## Overview
@@ -24,7 +30,7 @@ The goal is not to generate a giant benchmark wishlist. The goal is to turn a pr
 - **OUTPUT_DIR = `refine-logs/`** — Default destination for experiment planning artifacts.
 - **MAX_PRIMARY_CLAIMS = 2** — Prefer one dominant claim plus one supporting claim.
 - **MAX_CORE_BLOCKS = 5** — Keep the must-run experimental story compact.
-- **MAX_BASELINE_FAMILIES = 3** — Prefer a few strong baselines over many weak ones.
+- **MAX_BASELINE_FAMILIES = 3** — Planning target only. Cover every claim-relevant family and its required published leaders.
 - **DEFAULT_SEEDS = 3** — Use 3 seeds when stochastic variance matters and budget allows.
 
 ## Workflow
@@ -77,7 +83,7 @@ For each block, decide whether it belongs in:
 - **Appendix** — useful but non-blocking
 - **Cut** — interesting, but not worth the paper budget
 
-Prefer one strong baseline family over many weak baselines. If a stronger modern baseline exists, use it instead of padding the list.
+Cover every claim-relevant family with its evidence-backed leading published methods. Keep simple diagnostic controls separate and justify exclusions in the baseline registry.
 
 ### Phase 3: Specify Each Experiment Block
 

@@ -5,6 +5,12 @@ description: "Deploy and run ML experiments on local or remote GPU servers. Use 
 
 # Run Experiment
 
+## Required published-method comparisons
+
+Read and enforce the [published baseline comparison requirement](../research-pipeline/references/published-baselines.md) for empirical research comparisons. This requirement qualifies all success, claim-confirmation and submission-readiness rules below.
+
+For research comparison runs, check the registered paper, implementation provenance and reproduction validation. Save command, configuration, logs and raw outputs for the common evaluation protocol. Label unresolved or diagnostic runs accurately and continue permitted recovery work.
+
 Deploy and run ML experiment: $ARGUMENTS
 
 ## Workflow

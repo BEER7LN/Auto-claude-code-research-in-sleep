@@ -7,6 +7,12 @@ allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit, mcp__codex__codex, mcp__c
 
 # Result-to-Claim Gate
 
+## Required published-method comparisons
+
+Read and enforce the [published baseline comparison requirement](../research-pipeline/references/published-baselines.md) for empirical research comparisons. This requirement qualifies all success, claim-confirmation and submission-readiness rules below.
+
+Assess the baseline registry and reproduction evidence before the claim verdict. A missing required published-method comparison keeps baseline_comparison pending and prevents approval of comparative completion or submission readiness. Scope noncomparative findings separately.
+
 > **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
@@ -152,7 +158,10 @@ mcp__codex__codex:
      the claim.]
 
     Baselines:
-    [baseline numbers and sources — reproduced or from paper]
+    [reproduced runs, primary papers, implementation versions and raw-output links]
+
+    Baseline comparison status
+    [pass or pending, required methods, reproduction validation and unresolved gaps]
 
     Known caveats:
     [any confounding factors, limited datasets, missing comparisons]

@@ -5,6 +5,12 @@ description: "Autonomous multi-round research review loop. Uses a fresh Codex ag
 
 # Auto Review Loop: Autonomous Research Improvement
 
+## Required published-method comparisons
+
+Read and enforce the [published baseline comparison requirement](../research-pipeline/references/published-baselines.md) for empirical research comparisons. This requirement qualifies all success, claim-confirmation and submission-readiness rules below.
+
+Audit the baseline registry and reproduction evidence in every review. A positive score or ready/almost verdict can end the loop successfully only when baseline_comparison is pass. Otherwise prioritize missing comparisons within budget and report pending if the phase ends.
+
 > **Codex assurance:** the default same-family reviewer result records
 > `review_independence: same-family` and `acceptance_status: provisional` in its
 > trace/state artifact. A positive provisional verdict may drive fixes and stop
@@ -19,7 +25,7 @@ Autonomously iterate: review → implement fixes → re-review, until the extern
 ## Constants
 
 - MAX_ROUNDS = 4
-- POSITIVE_THRESHOLD: score >= 6/10 AND verdict ∈ {"ready", "almost"} — both must hold, matching the operative STOP CONDITION below. Verdict vocabulary is {"ready", "almost", "not ready"}. (Earlier wording used "or" + a stale verdict set; the AND form is authoritative.)
+- POSITIVE_THRESHOLD: score >= 6/10 AND verdict ∈ {"ready", "almost"} — both must hold, matching the operative STOP CONDITION below. Verdict vocabulary is {"ready", "almost", "not ready"}. (Earlier wording used "or" + a stale verdict set; the AND form is authoritative.) Empirical comparison completion additionally requires baseline_comparison equal to pass.
 - REVIEW_DOC: `review-stage/AUTO_REVIEW.md` (cumulative log) *(fall back to `./AUTO_REVIEW.md` for legacy projects)*
 - **OUTPUT_DIR = `review-stage/`** — All review-stage outputs go here. Create the directory if it doesn't exist.
 - REVIEWER_MODEL = `gpt-6-astra` — Model used via a secondary Codex agent. Must be an OpenAI model (e.g., `gpt-6-astra`, `gpt-6.1-sol`)
@@ -251,6 +257,8 @@ Rules:
 - This file is passed back to the reviewer in the next round's Phase A.
 
 #### Phase B.5.1: Stop-Evaluation Gate
+
+For empirical research, check baseline_comparison before persisting a successful Phase E stop. A pending required published-method comparison needs further work within the phase budget and must remain pending if that budget ends. Preserve the reviewer routing, exact-verdict checks, debate requirements and receipt rules below.
 
 This computes a candidate transition, not an immediate exit. If a hard/nightmare
 rebuttal is made in Phase B.6, complete it and recompute the gate from the final

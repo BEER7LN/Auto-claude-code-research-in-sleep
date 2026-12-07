@@ -5,6 +5,12 @@ description: "Analyze ML experiment results, compute statistics, generate compar
 
 # Analyze Experiment Results
 
+## Required published-method comparisons
+
+Read and enforce the [published baseline comparison requirement](../research-pipeline/references/published-baselines.md) for empirical research comparisons. This requirement qualifies all success, claim-confirmation and submission-readiness rules below.
+
+Check baseline_comparison and provenance before reporting comparative gains. Separate reproduced published methods, adaptations, diagnostic controls and paper-only numbers. Compute gains only for compatible evaluation protocols and keep missing strong comparisons visible.
+
 Analyze: $ARGUMENTS
 
 ## Workflow
