@@ -162,14 +162,19 @@ This internally runs: `/research-lit` → `/idea-creator` → `/novelty-check` �
 
 After `idea-stage/IDEA_REPORT.md` is generated, present the top ideas.
 
+Select only a recommended idea with documented real-world need and strong research motivation.
+If none qualifies, including under `AUTO_PROCEED=true`, follow the smallest feasible validation
+check in the report and reassess. If evidence is still missing, report `NEEDS VALIDATION`
+and the unresolved question. Only proceed to full implementation once a topic qualifies.
+
 **If `AUTO_PROCEED=true` (non-blocking):** report the selection and continue
 immediately in the same turn. Do not phrase the update as a question:
 
 ```
 📋 Idea Discovery complete. Top ideas:
 
-1. [Idea 1 title] — Pilot: POSITIVE (+X%), Novelty: CONFIRMED
-2. [Idea 2 title] — Pilot: WEAK POSITIVE (+Y%), Novelty: CONFIRMED
+1. [Idea 1 title] — [documented need and consequence], pilot +X%, novelty confirmed
+2. [Idea 2 title] — NEEDS VALIDATION, pilot +Y%, [missing evidence of use]
 3. [Idea 3 title] — Pilot: NEGATIVE, eliminated
 
 AUTO_PROCEED: selected Idea 1 — [title]. Continuing to Stage 2.

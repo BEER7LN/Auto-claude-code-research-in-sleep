@@ -38,6 +38,7 @@ Before calling the external reviewer, compile a comprehensive briefing:
 1. Read project narrative documents (e.g., STORY.md, README.md, paper drafts)
 2. Read any memory/notes files for key findings and experiment history
 3. Identify: core claims, methodology, key results, known weaknesses
+4. For topic selection, include the claimed real-world need, source locations, research motivation and gaps in the briefing.
 
 ### Step 2: Initial Review (Round 1)
 Save the resolved route and its session id/cwd. Send the following substantive
@@ -59,6 +60,10 @@ spawn_agent:
     2. Missing experiments that would strengthen the story
     3. Narrative weaknesses
     4. Whether the contribution is sufficient for a top venue
+    5. For topic selection, verify the sources and report two judgments separately.
+       Is real-world need supported for the stated users and task? Is research motivation
+       strong given the consequences, simplest existing remedy and decision at stake?
+       If either case is weak, mark NEEDS VALIDATION and name the smallest decisive check.
 
     === SCOPE LIMITS (these bound what you PROPOSE, never what you look for) ===
     Report anything that is actually wrong here — including a rare-looking case, if

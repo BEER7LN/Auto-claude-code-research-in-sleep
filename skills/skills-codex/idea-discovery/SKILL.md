@@ -262,7 +262,7 @@ Invoke `/idea-creator` with the landscape context and `idea-stage/REF_PAPER_SUMM
 - Filter by feasibility, compute cost, quick novelty search
 - Deep validate top ideas (full novelty check + devil's advocate)
 - Run parallel pilot experiments on available GPUs (top 2-3 ideas)
-- Rank by empirical signal
+- Check real-world need and research motivation separately for every candidate. Rank supported, strongly motivated ideas by empirical signal. Keep candidates with gaps under `NEEDS VALIDATION` and specify a low-cost check of the actual workflow.
 - Output `idea-stage/IDEA_REPORT.md`
 
 **🚦 Checkpoint:** Present `idea-stage/IDEA_REPORT.md` ranked ideas to the user.
@@ -273,8 +273,8 @@ continue immediately in the same turn, without a question:
 ```
 💡 Generated X ideas, filtered to Y, piloted Z. Top results:
 
-1. [Idea 1] — Pilot: POSITIVE (+X%)
-2. [Idea 2] — Pilot: WEAK POSITIVE (+Y%)
+1. [Idea 1] — [documented need and consequence], pilot +X%
+2. [Idea 2] — NEEDS VALIDATION, pilot +Y%, [missing evidence of use]
 3. [Idea 3] — Pilot: NEGATIVE, eliminated
 
 AUTO_PROCEED: selected [top-ranked idea(s)]. Continuing to Phase 3.
@@ -310,7 +310,7 @@ For each top idea (positive pilot signal), run a thorough novelty check:
 For the surviving top idea(s), get a sharp outside read — strongest case, named risks, and the cheapest discriminating next experiment; the core hypothesis is not up for rewriting:
 
 ```
-/research-review "[top idea with hypothesis + pilot results]" — composed: idea-stage/IDEA_REPORT.md
+/research-review "[top idea with hypothesis + need evidence and source + motivation + pilot results]" — composed: idea-stage/IDEA_REPORT.md
 ```
 
 **What this does:**
@@ -319,6 +319,11 @@ For the surviving top idea(s), get a sharp outside read — strongest case, name
 - Provides concrete feedback on experimental design
 
 **Update `idea-stage/IDEA_REPORT.md`** with reviewer feedback and revised plan.
+
+Require evidence of real-world need and strong research motivation for both `RECOMMENDED`
+and `BACKUP`. If none qualify, report zero recommendations and use Phase 4.5 to plan
+the smallest demand or impact check. Keep this distinction in compact reports and omit
+the active idea when no topic qualifies.
 
 `idea-stage/IDEA_REPORT.md` is this pipeline's one canonical deliverable. The
 explicit `— composed:` signal makes each sub-skill return/fold unique findings
@@ -390,6 +395,8 @@ Finalize `idea-stage/IDEA_REPORT.md` with all accumulated information:
 [from Phase 4]
 
 ### 🏆 Idea 1: [title] — RECOMMENDED
+- Real-world need — [affected users, workflow, observed problem and source]
+- Research motivation — [stakes, limits of existing remedies, decision and measurable outcome]
 - Pilot: POSITIVE (+X%)
 - Novelty: CONFIRMED (closest: [paper], differentiation: [what's different])
 - Reviewer score: X/10
@@ -397,6 +404,9 @@ Finalize `idea-stage/IDEA_REPORT.md` with all accumulated information:
 
 ### Idea 2: [title] — BACKUP
 ...
+
+## NEEDS VALIDATION
+[Candidate, evidence gap and next check]
 
 ## Eliminated Ideas
 [ideas killed at each phase, with reasons]
@@ -427,12 +437,12 @@ Write `idea-stage/IDEA_CANDIDATES.md` — a lean summary of the top 3-5 survivin
 | # | Idea | Pilot Signal | Novelty | Reviewer Score | Status |
 |---|------|-------------|---------|---------------|--------|
 | 1 | [title] | +X% | Confirmed | X/10 | RECOMMENDED |
-| 2 | [title] | +Y% | Confirmed | X/10 | BACKUP |
+| 2 | [title] | +Y% | Confirmed | X/10 | NEEDS VALIDATION |
 | 3 | [title] | Negative | — | — | ELIMINATED |
 
 ## Active Idea: #1 — [title]
 - Hypothesis: [one sentence]
-- Key evidence: [pilot result]
+- Key evidence: [need source, motivation, pilot result]
 - Next step: /experiment-bridge or /research-refine
 ```
 

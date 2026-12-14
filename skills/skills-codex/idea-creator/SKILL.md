@@ -177,6 +177,11 @@ Map the research area to understand what exists and where the gaps are.
    - Scaling regimes that haven't been explored
    - Diagnostic questions that nobody has asked
 
+4. **Check real-world need and research motivation (真实应用需求支撑与研究动机)** for each candidate.
+   - **Need** — Identify the affected users, their actual task or decision, and a documented problem with current practice. Cite a traceable source and location, such as an issue, incident report, user study, or reproducible analysis of a deployed workflow. State what it establishes and what remains hypothetical.
+   - **Motivation** — Explain the stakes (frequency, severity, cost, or a consequential error), why the simplest existing remedy falls short, and what decision a positive or negative result would change. Name a measurable outcome in that workflow.
+   - For example, disagreement between two data fields establishes a discrepancy. To motivate a study of misattribution, check whether a real tool relies on the disputed field and measure how often correcting it changes a decision.
+
 ### Phase 2: Idea Generation (brainstorm with external LLM)
 
 Use a secondary Codex generation agent for divergent thinking (this is not the reviewer slot):
@@ -191,7 +196,7 @@ spawn_agent:
     Research direction: [user's direction]
 
     Here is the current landscape:
-    [paste landscape map from Phase 1]
+    [include the Phase-1 landscape map, evidence of real-world needs and source locations]
 
     Key gaps identified:
     [paste gaps from Phase 1]
@@ -203,6 +208,7 @@ spawn_agent:
     4. Expected contribution type: empirical finding / new method / theoretical result / diagnostic
     5. Risk level: LOW (likely works) / MEDIUM (50-50) / HIGH (speculative)
     6. Estimated effort: days / weeks / months
+    7. Real-world need and research motivation from Phase 1, with a source or an explicit evidence gap
 
     Prioritize ideas that are:
     - Testable with moderate compute (8x RTX 3090 or less)
@@ -264,7 +270,8 @@ Save a Review Tracing record for this `spawn_agent` call following `../shared-re
    input for the Phase-4 reviewer, not a filter; full `/novelty-check` runs in
    Phase 4. Do NOT drop an idea here because it "might already be done."
 
-3. **Impact signal — ANNOTATE, do not eliminate**: attach a one-line `so_what`
+3. Carry each candidate's need evidence and motivation into the reviewer brief.
+   **Impact signal — ANNOTATE, do not eliminate**: attach a one-line `so_what`
    note (why the result would matter either way). Do NOT drop on a same-family
    "a reviewer wouldn't care" call — that is exactly what the Phase-4
    fresh reviewer is for.
@@ -285,12 +292,13 @@ For each surviving idea, run a deeper evaluation:
      target: [saved reviewer id from the earlier idea review]
      message: |
        Here are our top ideas after filtering:
-       [paste surviving ideas with novelty check results]
+       [include surviving ideas with novelty results, need evidence, source locations and motivation]
 
        For each, make the strongest case both ways:
        - What is the best case FOR it — what would make this the paper people cite?
        - What's the strongest objection a reviewer would raise?
        - What's the most likely failure mode?
+       - Check need and motivation separately. Does the cited evidence show real use and a consequential problem? Would a simple workaround already solve it?
        - Rank by expected information and upside within the pilot budget — which results would matter most, whichever way they come out?
        - Which 2-3 would you actually work on?
 
@@ -329,11 +337,16 @@ Before committing to a full research effort, run cheap pilot experiments to get 
    - Any surprising findings that suggest a pivot?
    - Total GPU-hours consumed (track against MAX_TOTAL_GPU_HOURS budget)
 
-4. **Re-rank based on empirical evidence**: Update the idea ranking using pilot results. An idea with strong pilot signal jumps ahead of a theoretically appealing but untested idea.
+4. **Re-rank based on empirical evidence**: Update the idea ranking using pilot results. Compare pilot results among topics with supported needs and strong motivation. For unresolved needs, prioritize the cheapest test of actual use or impact.
 
 Note: Skip this phase if the ideas are purely theoretical or if no GPU is available. Flag skipped ideas as "needs pilot validation" in the report.
 
 ### Phase 6: Output — Ranked Idea Report
+
+Recommend a topic only when real-world need is supported and research motivation is strong.
+Keep viable ideas with gaps under **NEEDS VALIDATION** with the missing evidence and the cheapest
+check that could change the verdict. Novelty, a positive pilot, or a high score alone cannot
+establish demand. Allow zero recommendations.
 
 Write a structured report to `idea-stage/IDEA_REPORT.md`:
 
@@ -353,6 +366,8 @@ Write a structured report to `idea-stage/IDEA_REPORT.md`:
 
 ### Idea 1: [title]
 - **Method (what we actually do)**: [2–4 concrete steps in plain language — what we build / train / run. No jargon, no claim-IDs, no hypothesis yet. Lead with this so the reader grasps the approach first.]
+- **Real-world need** — [user, task, observed problem, source and location]
+- **Research motivation** — [stakes, gap in current practice, measurable outcome, decision affected]
 - **Hypothesis**: [one sentence]
 - **Minimum experiment**: [concrete description]
 - **Expected outcome**: [what success/failure looks like]
@@ -366,6 +381,9 @@ Write a structured report to `idea-stage/IDEA_REPORT.md`:
 
 ### Idea 2: [title]
 ...
+
+## NEEDS VALIDATION
+[Candidate, unresolved need or motivation, smallest check and what would count as support]
 
 ## Eliminated Ideas (for reference)
 | Idea | Reason eliminated |

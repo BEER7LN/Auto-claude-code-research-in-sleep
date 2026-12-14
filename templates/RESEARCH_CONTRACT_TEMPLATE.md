@@ -8,7 +8,9 @@
 
 - **Description**: [One-paragraph summary of the idea]
 - **Source**: IDEA_REPORT.md, Idea #N
-- **Selection rationale**: [Why this idea over others — pilot results, novelty score, feasibility]
+- **Real-world need** — [Who faces which problem in what workflow? Cite evidence and location.]
+- **Research motivation** — [What is at stake? Why do current remedies fall short? Which decision and measurable outcome could change?]
+- **Selection rationale**: [Compare need, motivation, pilot results, novelty and feasibility across candidates]
 
 ## Core Claims
 
